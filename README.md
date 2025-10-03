@@ -20,4 +20,6 @@ This Python script captures keyboard events and writes logs to a local file and 
 - Optional backup of logs to removable drives.
 
 ## (Requirements)
-> `pynput` && `pywin32`
+```bash
+pip install pynput pywin32
+```
