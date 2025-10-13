@@ -18,8 +18,27 @@ This Python script captures keyboard events and writes logs to a local file and 
 - Detects and marks keyboard language changes.
 - Periodic flush mechanism (10-second timer) to persist buffered data.
 - Optional backup of logs to removable drives.
+## (Features-linux)
+- **Raw EV_KEY Parsing:** No libs – struct.unpack on kernel events.
+- **Shift/Symbol Handling:** Tracks uppercase, !@#$ etc.
+- **Stealth Mode:** Daemonizes, silent dumps every 10-15s (jittered) to `./logs/keylog.txt`.
+- **Full Mapping:** A-Z, numbers, basics (expandable).
 
-## (Requirements)
+## (Requirements - windows)
 ```bash
 pip install pynput pywin32
 ```
+
+## Prerequisites
+- Linux (Kali/Deb): Access to `/dev/input` (run as sudo or add user to `input` group: `sudo usermod -aG input $USER && reboot`).
+- Python 3.6+ (built-ins only).
+
+## Setup & Run
+1. Debug test: `sudo python3 klunix.py --debug` (watch hits, Ctrl+C to exit).
+2. Stealth deploy: `sudo nohup python3 klunix.py > /dev/null 2>&1 &` (PID hunt with `ps aux | grep strong`).
+3. Check haul: `cat logs/keylog.txt`
+
+## License
+MIT – Fork, hack, but stay ethical.
+
+Built by [ALKANE]
